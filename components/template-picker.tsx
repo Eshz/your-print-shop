@@ -25,12 +25,14 @@ export function TemplatePicker({selected, onSelect, lang='en', showcaseEnabled=f
 
       return <button key={template.id} className="design-tile" type="button"
         aria-label={hebrew ? `יצירת ${name}` : `Create ${name}`} onClick={() => onSelect(template.id)}>
-        {showcaseEnabled
-          ? <img src={`/catalog/${template.sample}.webp`} width={640} height={640} loading="lazy" alt=""/>
-          : <span className="design-tile-placeholder"><Palette aria-hidden="true"/></span>}
+        <span className="home-card-media">
+          {showcaseEnabled
+            ? <img src={`/catalog/${template.sample}.webp`} width={640} height={640} loading="lazy" alt=""/>
+            : <Palette aria-hidden="true"/>}
+        </span>
         <span className="design-tile-footer">
-          <strong>{name}</strong>
-          <span className="design-tile-action">{hebrew ? 'ליצירה' : 'Create'}</span>
+          <strong className="home-card-title">{name}</strong>
+          <span className="button primary">{hebrew ? 'ליצירה' : 'Create'}</span>
         </span>
       </button>;
     })}

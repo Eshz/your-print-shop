@@ -96,3 +96,14 @@ The editor offers existing HELLO10 (10% off) after 1.4 seconds of idle viewing, 
 ### Local media and Git
 
 Generated product photos live in `public/catalog/`. Customer uploads are private and excluded from Git.
+
+## Prodigi Sandbox
+
+Visit `/admin/integrations/prodigi` to test the connection, search the v5 catalogue, inspect SKU and print-area details, and request production, shipping and tax estimates for Israel. The public catalogue links provide product photography, templates and file requirements where Prodigi publishes them.
+
+- Set the server-only `PRODIGI_API_KEY` to a v5 key issued by the Prodigi sandbox dashboard. The key must begin with `sandbox_`.
+- Set `PRODIGI_API_URL=https://api.prodigi.com/v5`, `PRODIGI_MODE=sandbox`, and `PRODIGI_LIVE_ORDERS_ENABLED=false`. V5 uses the same API URL for both environments, and the issued key determines the environment.
+- Generate a separate admin key with `openssl rand -base64 32` and store it as `PRODIGI_ADMIN_ACCESS_KEY` in Vercel for the deployment serving the admin page. Use this key to sign in. It is independent of the storefront session and Prodigi API key. The admin session expires after eight hours. Rotating the access key invalidates all admin sessions.
+- Use a test street address, city and postal code in Israel. Prodigi determines SKU availability for the address and returns costs in the account currency or selected supported currency. Quotes are estimates, and the UI displays Prodigi’s returned currency and amount.
+
+The client is limited to catalogue GETs and the v5 order quote endpoint. It sends no customer artwork, creates no orders and submits no fulfillment jobs. See the [Prodigi v5 documentation](https://www.prodigi.com/print-api/docs/) and [official product catalogue](https://www.prodigi.com/products/).

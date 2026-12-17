@@ -1,3 +1,11 @@
+import {connection} from 'next/server';
 import Storefront from '@/components/storefront';
-import {generationEnabled} from '@/lib/generated-artwork';
-export default function Home(){return <Storefront showcaseEnabled aiArtworkEnabled={generationEnabled()} productVideoUrl={process.env.PRODUCT_VIDEO_URL} productVideoCaptionsUrl={process.env.PRODUCT_VIDEO_CAPTIONS_URL} productVideoCaptionsLang={process.env.PRODUCT_VIDEO_CAPTIONS_LANG}/>;}
+import {generationConfig} from '@/lib/generation-config';
+
+export default async function Home() {
+  await connection();
+  return <Storefront showcaseEnabled aiArtworkEnabled={Boolean(generationConfig())}
+    productVideoUrl={process.env.PRODUCT_VIDEO_URL}
+    productVideoCaptionsUrl={process.env.PRODUCT_VIDEO_CAPTIONS_URL}
+    productVideoCaptionsLang={process.env.PRODUCT_VIDEO_CAPTIONS_LANG}/>;
+}
